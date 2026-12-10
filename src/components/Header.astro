@@ -1,0 +1,134 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { profile } from '../data/profile';
+
+const { lang = 'ja' } = Astro.props as { lang?: 'ja' | 'en' };
+const en = lang === 'en';
+
+const jaLinks = [
+  { href: '/', label: 'トップ' },
+  { href: '/about/', label: 'About' },
+  { href: '/research/', label: 'Research' },
+  { href: '/activities/', label: 'Activities' },
+  { href: '/site/', label: 'このサイトについて' },
+];
+// 英語版は1ページだけなので、ナビは英語版と日本語版への切り替えのみ
+const links = en ? [{ href: '/en/', label: 'English' }] : jaLinks;
+/** 反対の言語へのリンク */
+const other = en
+  ? { href: '/', label: '日本語', lang: 'ja' }
+  : { href: '/en/', label: 'English', lang: 'en' };
+
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href={en ? '/en/' : '/'}>
+      <span class="prompt" aria-hidden="true">~/</span><span class="handle">{en ? profile.handleEn : profile.handle}</span>
+    </a>
+    <nav aria-label={en ? 'Site' : 'サイト内'}>
+      <ul>
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a class="lang" href={other.href} hreflang={other.lang} lang={other.lang}>
+            {other.label}
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <ThemeToggle lang={lang} />
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .inner {
+    width: min(100% - 2.5rem, 60rem);
+    margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+    padding-block: 0.75rem;
+  }
+
+  /* 記号は等幅、名前は本文と同じゴシックにして、日本語が等幅フォントの代替で崩れないようにする */
+  .brand {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35em;
+    color: var(--text);
+    text-decoration: none;
+    margin-right: auto;
+    line-height: 1.4;
+  }
+
+  .prompt {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    color: var(--accent);
+  }
+
+  .handle {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a {
+    display: inline-block;
+    padding: 0.35rem 0;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+
+  .lang {
+    font-family: var(--font-mono);
+  }
+
+  nav a:hover {
+    color: var(--text);
+    text-decoration: underline;
+  }
+
+  nav a[aria-current='page'] {
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.45em;
+  }
+
+  @media (max-width: 40rem) {
+    nav {
+      order: 3;
+      width: 100%;
+    }
+  }
+</style>

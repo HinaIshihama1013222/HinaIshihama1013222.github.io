@@ -1,0 +1,289 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { byDateDesc, formatYm, isTodo } from '../utils';
+
+const all = (await getCollection('activities')).sort(byDateDesc);
+const withContent = await Promise.all(all.map(async (a) => ({ entry: a, ...(await render(a)) })));
+
+const devWork = withContent.filter(({ entry }) => entry.data.kind !== 'インターン');
+const internships = withContent.filter(({ entry }) => entry.data.kind === 'インターン');
+
+// 年ごとにまとめる
+const byYear = new Map<string, typeof devWork>();
+for (const item of devWork) {
+  const y = item.entry.data.date.slice(0, 4);
+  byYear.set(y, [...(byYear.get(y) ?? []), item]);
+}
+
+const period = (d: { date: string; end?: string }) => (d.end ? `${formatYm(d.date)} – ${formatYm(d.end)}` : formatYm(d.date));
+const shownTech = (t: string[]) => t.filter((x) => !isTodo(x));
+---
+
+<Base title="Activities" description="ハッカソン、チーム開発、展示、インターンシップなどの活動の年表と、自分の担当・使った技術。">
+  <h1>Activities</h1>
+  <p class="lead">
+    ハッカソンやチーム開発、個人開発、コンテスト、展示、発表などの活動です。グループで作ったものが多いため、コードは載せず、自分の担当と学んだことを中心に紹介しています。各項目を開くと詳しい内容と画像が見られます。
+  </p>
+
+  <section aria-labelledby="h-dev">
+    <h2 id="h-dev" class="section-title">開発・展示・発表</h2>
+    {
+      [...byYear.entries()].map(([year, items]) => (
+        <section aria-labelledby={`y-${year}`} class="year">
+          <h3 id={`y-${year}`} class="year-title mono">
+            {year}
+          </h3>
+          <ol class="timeline">
+            {items.map(({ entry, Content }) => (
+              <li class="item">
+                <details>
+                <summary>
+                  <span class="head">
+                    <time class="date" datetime={entry.data.date}>
+                      {period(entry.data)}
+                    </time>
+                    <span class="label">{entry.data.kind}</span>
+                    <span class="muted">{entry.data.event}</span>
+                  </span>
+                  <span class="title">{entry.data.title}</span>
+                </summary>
+                <div class="detail">
+                {entry.data.role && !isTodo(entry.data.role) && (
+                  <p class="role">
+                    <span class="key">担当</span>
+                    {entry.data.role}
+                  </p>
+                )}
+                {shownTech(entry.data.tech).length > 0 && (
+                  <ul class="tags" aria-label="使った技術">
+                    {shownTech(entry.data.tech).map((t) => (
+                      <li>{t}</li>
+                    ))}
+                  </ul>
+                )}
+                <div class="desc">
+                  <Content />
+                </div>
+                </div>
+                </details>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))
+    }
+    <p class="muted more">このほかにも、開発サークル内のハッカソンなどに多数参加しています。</p>
+  </section>
+
+  <section aria-labelledby="h-intern" class="section">
+    <h2 id="h-intern" class="section-title">インターンシップ</h2>
+    <p class="muted">分野の異なる会社のプログラムに参加し、障がいやデザイン、コンサルティング、SEの仕事にふれてきました。</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="インターンシップの一覧表（横にスクロールできます）">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">時期</th>
+            <th scope="col">参加先</th>
+            <th scope="col">内容</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            internships.map(({ entry, Content }) => (
+              <tr>
+                <td class="date">{period(entry.data)}</td>
+                <th scope="row">{entry.data.event}</th>
+                <td>
+                  {entry.data.title}
+                  {entry.body?.trim() && (
+                    <div class="desc small">
+                      <Content />
+                    </div>
+                  )}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .year {
+    margin-top: 2.5rem;
+  }
+
+  .year-title {
+    font-size: 1.1rem;
+    color: var(--accent);
+    margin: 0 0 0.5rem;
+  }
+
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 1.25rem;
+    border-left: 2px solid var(--border);
+  }
+
+  /* 1件ずつカードに入れて、活動どうしの境目をはっきりさせる */
+  .item {
+    position: relative;
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .item::before {
+    content: '';
+    position: absolute;
+    left: calc(-1.25rem - 7px);
+    top: 1.3rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* 一覧では「年月・種類・タイトル」だけを見せ、開くと担当・技術・本文が出る（details はキーボード・読み上げでも開閉できる） */
+  summary {
+    display: block;
+    cursor: pointer;
+    list-style: none;
+    padding-right: 2rem;
+    position: relative;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: '＋' / '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    translate: 0 -50%;
+    width: 1.6rem;
+    height: 1.6rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    font-family: var(--font-mono);
+    color: var(--accent);
+  }
+
+  details[open] summary::after {
+    content: '－' / '';
+  }
+
+  summary:hover .title {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .title {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-top: 0.3rem;
+  }
+
+  .detail {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--border);
+  }
+
+  .more {
+    margin-top: 1rem;
+  }
+
+  .role {
+    margin: 0;
+  }
+
+  .key {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-right: 0.6em;
+  }
+
+  .desc {
+    margin-top: 0.75rem;
+  }
+
+  .desc :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  /* 本文中の図（ER図など）。狭い画面では横にスクロールして見る */
+  .desc :global(figure) {
+    margin: 1.25rem 0;
+  }
+
+  .desc :global(.scroll) {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    padding: 0.5rem;
+  }
+
+  .desc :global(.scroll svg) {
+    display: block;
+    width: 100%;
+    min-width: 40rem;
+    height: auto;
+  }
+
+  .desc :global(figure img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  /* 縦長の画面は大きくなりすぎないようにする */
+  .desc :global(figure.narrow img) {
+    max-width: min(100%, 22rem);
+  }
+
+  /* 画像を2枚並べる（狭い画面では縦に並ぶ） */
+  .desc :global(.pair) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 0 1rem;
+  }
+
+  .desc :global(figcaption) {
+    margin-top: 0.4rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .small {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  tbody th {
+    font-weight: 700;
+    min-width: 10rem;
+  }
+</style>

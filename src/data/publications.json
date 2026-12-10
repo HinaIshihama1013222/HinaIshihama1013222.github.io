@@ -1,0 +1,77 @@
+[
+  {
+    "id": "hai2026",
+    "date": "2026-11",
+    "kind": "国際ワークショップ",
+    "venue": "SignHAI 2026: Moving Towards Inclusive Sign Language Dialogue and Turn-taking（HAI 2026 ワークショップ）",
+    "title": "Visualizing Turn-End Prediction to Support Hard-of-Hearing Participation in Casual Conversation: A Wizard-of-Oz Study of Triadic Conversation",
+    "authors": "Hina Ishihama, Kohei Kikuchi, Chiemi Watanabe",
+    "note": "英語で口頭発表（通訳あり）",
+    "url": "https://sites.google.com/kyoto-u.ac.jp/signhai2026/"
+  },
+  {
+    "id": "his2026",
+    "date": "2026-09",
+    "kind": "国内発表",
+    "venue": "ヒューマンインタフェースシンポジウム 2026",
+    "title": "発話終了予測モデルを用いた雑談でのコミュニケーション保障の研究",
+    "authors": "石濱 日菜、菊地 浩平、渡辺 知恵美",
+    "note": "講演番号 2T-D01",
+    "award": "優秀プレゼンテーション賞（審査員による選考）",
+    "url": "https://jp.his.gr.jp/symposium/award2026/",
+    "links": [
+      {
+        "label": "大学のお知らせ（受賞の紹介）",
+        "url": "https://www.info.a.tsukuba-tech.ac.jp/news/topics/post-598/"
+      }
+    ]
+  },
+  {
+    "id": "sasakawa2026",
+    "date": "2026-04",
+    "kind": "助成",
+    "venue": "笹川科学研究助成（日本科学協会）",
+    "title": "令和8年度 笹川科学研究助成に採択",
+    "note": "発話終了予測の可視化による難聴者の雑談参加支援の研究"
+  },
+  {
+    "id": "thesis2026",
+    "date": "2026-03",
+    "kind": "卒業研究",
+    "venue": "筑波技術大学 産業技術学部 産業情報学科 卒業研究",
+    "title": "難聴者の雑談における会話参加保障に関するアクセシビリティ研究",
+    "authors": "石濱 日菜（指導教員：菊地 浩平）",
+    "url": "https://www.info.a.tsukuba-tech.ac.jp/wp-content/uploads/2026/03/221107.pdf"
+  },
+  {
+    "id": "wit2026",
+    "date": "2026-03",
+    "kind": "国内発表",
+    "venue": "電子情報通信学会 福祉情報工学研究会（WIT）／情報処理学会 アクセシビリティ研究会（AAC）",
+    "title": "難聴者の雑談における会話参加保障のための発話終了予測システム評価",
+    "authors": "石濱 日菜、菊地 浩平",
+    "bib": "電子情報通信学会技術研究報告, vol. 125, no. 403, WIT2025-26, pp. 36-40, 2026.",
+    "url": "https://www.ieice.org/publications/search/summary.php?id=143244&tbl=ken&lang=jp"
+  },
+  {
+    "id": "hcs2025",
+    "date": "2025-08",
+    "kind": "国内発表",
+    "venue": "電子情報通信学会 ヒューマンコミュニケーション基礎研究会（HCS）",
+    "title": "難聴者の雑談における発言順番取得支援に関するアクセシビリティ研究",
+    "authors": "石濱 日菜、菊地 浩平",
+    "bib": "電子情報通信学会技術研究報告, vol. 125, no. 153, HCS2025-35, pp. 1-4, 2025.",
+    "url": "https://www.ieice.org/publications/search/summary.php?id=138635&tbl=ken&lang=jp"
+  },
+  {
+    "id": "aac2025",
+    "date": "2025-03",
+    "kind": "国内発表",
+    "venue": "情報処理学会 アクセシビリティ研究会（第27回）",
+    "title": "マイクアレイ音源位置推定型音声認識システムを用いたろう・難聴者と聴者のコミュニケーション支援の評価",
+    "authors": "石濱 日菜、船山 滉介、設楽 明寿、加藤 伸子、川田 夏希、羽原 恭寛、白石 優旗",
+    "bib": "研究報告アクセシビリティ（AAC）, vol. 2025-AAC-27, no. 9, pp. 1-8, 2025.",
+    "note": "ピクシーダストテクノロジーズ株式会社との共同研究",
+    "url": "https://ipsj.ixsq.nii.ac.jp/records/2001036"
+  }
+]

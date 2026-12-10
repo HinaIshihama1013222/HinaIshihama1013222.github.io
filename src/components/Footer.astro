@@ -1,0 +1,99 @@
+---
+import Email from './Email.astro';
+import { execSync } from 'node:child_process';
+import { profile } from '../data/profile';
+
+/** 最終更新日 = 最後のコミットの日時（取れなければビルドした日時）。日本時間で表示する */
+function lastUpdated(): Date {
+  try {
+    const iso = execSync('git log -1 --format=%cI', { encoding: 'utf8' }).trim();
+    if (iso) return new Date(iso);
+  } catch {
+    /* git が使えない環境ではビルド日時にする */
+  }
+  return new Date();
+}
+const { lang = 'ja' } = Astro.props as { lang?: 'ja' | 'en' };
+const en = lang === 'en';
+const updated = lastUpdated();
+const tz = { timeZone: 'Asia/Tokyo' } as const;
+const updatedIso = updated.toLocaleDateString('sv-SE', tz); // YYYY-MM-DD
+const updatedJa = updated.toLocaleDateString('ja-JP', { ...tz, year: 'numeric', month: 'long', day: 'numeric' });
+const updatedEn = updated.toLocaleDateString('en-US', { ...tz, year: 'numeric', month: 'long', day: 'numeric' });
+const year = updatedIso.slice(0, 4);
+---
+
+<footer class="site-footer">
+  <div class="inner">
+    <h2 class="visually-hidden">{en ? 'Contact' : '連絡先'}</h2>
+    <ul class="contacts">
+      <li><span class="key">mail</span><Email /></li>
+      <li>
+        <span class="key">github</span><a href={profile.github}>{profile.githubUser}</a>
+      </li>
+      <li>
+        <span class="key">x</span><a href={profile.x}>@{profile.xUser}</a>
+      </li>
+    </ul>
+    {
+      en ? (
+        <>
+          <p class="copy">
+            © {year} {profile.nameEn} ({profile.handleEn})
+          </p>
+          <p class="copy">
+            Last updated: <time datetime={updatedIso}>{updatedEn}</time>
+          </p>
+        </>
+      ) : (
+        <>
+          <p class="copy">
+            © {year}
+            {profile.name}（{profile.handle}）・<a href="/site/">このサイトについて</a>
+          </p>
+          <p class="copy">
+            最終更新：<time datetime={updatedIso}>{updatedJa}</time>
+          </p>
+        </>
+      )
+    }
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    padding-block: 2rem;
+    font-size: 0.95rem;
+  }
+
+  .inner {
+    width: min(100% - 2.5rem, 60rem);
+    margin-inline: auto;
+  }
+
+  .contacts {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+  }
+
+  .key {
+    font-family: var(--font-mono);
+    color: var(--muted);
+    margin-right: 0.6em;
+  }
+
+  .key::after {
+    content: ':';
+  }
+
+  .copy {
+    color: var(--muted);
+    margin: 0;
+  }
+</style>

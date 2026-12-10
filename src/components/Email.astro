@@ -1,0 +1,22 @@
+---
+/**
+ * メールアドレスをHTMLにそのまま書かず、ブラウザ上で組み立ててリンクにする（スパム対策）。
+ * JavaScript が動かない環境では「ユーザー名 [at] ドメイン」の形で表示する。
+ */
+import { profile } from '../data/profile';
+const user = profile.mailUserReversed.split('').reverse().join('');
+---
+
+<span class="email" data-u={profile.mailUserReversed} data-d={profile.mailDomain}>
+  {user} [at] {profile.mailDomain}
+</span>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.email[data-u]').forEach((el) => {
+    const addr = `${(el.dataset.u ?? '').split('').reverse().join('')}@${el.dataset.d}`;
+    const a = document.createElement('a');
+    a.href = `mailto:${addr}`;
+    a.textContent = addr;
+    el.replaceChildren(a);
+  });
+</script>

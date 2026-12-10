@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="ページが見つかりません">
+  <p class="mono muted" aria-hidden="true">404 Not Found</p>
+  <h1>ページが見つかりません</h1>
+  <p>URLが変わったか、ページが削除された可能性があります。</p>
+  <p><a href="/">トップページへ戻る</a></p>
+  <img
+    class="jelly"
+    src="/images/banner-jellyfish-1000.webp"
+    srcset="/images/banner-jellyfish-1000.webp 1000w, /images/banner-jellyfish-1500.webp 1500w"
+    sizes="(min-width: 48rem) 46rem, 100vw"
+    width="1000"
+    height="333"
+    alt=""
+    loading="lazy"
+  />
+</Base>
+
+<style>
+  /* 飾りのイラスト（クラゲ） */
+  .jelly {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 2rem;
+    border-radius: var(--radius);
+  }
+</style>

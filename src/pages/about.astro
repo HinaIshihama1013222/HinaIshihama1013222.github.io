@@ -1,0 +1,302 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile, education, skills, certifications, process } from '../data/profile';
+---
+
+<Base title="About" description="経歴、プログラミングを始めたきっかけ、聴覚障がいについてと、一緒に働くときのお願い。">
+  <div class="prose">
+    <h1>About</h1>
+    <img
+      class="banner"
+      src="/images/banner-about-1000.webp"
+      srcset="/images/banner-about-1000.webp 1000w, /images/banner-about-2000.webp 2000w"
+      sizes="(min-width: 48rem) 46rem, 100vw"
+      width="1000"
+      height="334"
+      alt=""
+    />
+    <p class="lead">
+      {profile.name}（{profile.nameKana}）です。SNSでは「{profile.handle}」という名前を使っています。
+    </p>
+
+    <h2 id="profile">プロフィール</h2>
+    <dl class="profile">
+      <dt>所属</dt>
+      <dd>
+        {
+          profile.affiliation.map((a) => (
+            <span class="line">{a.includes('BRIDGE Lab.') ? <a href={profile.labUrl}>{a}</a> : a}</span>
+          ))
+        }
+      </dd>
+      <dt>サークル</dt>
+      <dd>開発サークル「UN-FROZEN」（大学3年で2代目代表）</dd>
+      <dt>研究</dt>
+      <dd>難聴者の雑談参加を支援する発話終了予測システム（<a href="/research/">Research</a>）</dd>
+      <dt>好きなこと</dt>
+      <dd>
+        <ul class="likes">
+          <li>カラオケ</li>
+          <li>水族館めぐり</li>
+          <li>ゲーム</li>
+          <li>猫（実家で飼っています）</li>
+        </ul>
+      </dd>
+    </dl>
+
+    <h3>経歴</h3>
+    <ol class="timeline">
+      {
+        education.map((e) => (
+          <li>
+            {e.period && <span class="date">{e.period}</span>}
+            <span>{e.text}</span>
+          </li>
+        ))
+      }
+    </ol>
+
+    <h2 id="story">プログラミングを始めたきっかけ</h2>
+    <p>
+      高校1年のとき、はじめて本を買ってVBScriptに触れ、「手先が致命的なほど不器用でも、きれいなものが作れる」ことに感動してのめり込みました。
+    </p>
+    <p>
+      そこから、独学1週間でゲームを作るレースや初学者向けハッカソンに飛び込み、文化祭ではpygameで作ったゲームを展示しました。大学では講義の実験ツールを自分で作るなど、作ること自体を楽しんでいます。今は研究でも、Raspberry Pi
+      上で動く支援システムを作っています。
+    </p>
+
+    <h2 id="hearing">聴覚障がいについて</h2>
+    <p class="note">
+      ここに書いているのは私の場合です。聴覚障がいの聞こえ方や必要な配慮には個人差があります。
+    </p>
+
+    <h3>聞こえ方</h3>
+    <p>
+      先天性の感音性難聴で、両耳とも85dB程度です。音が小さく、ゆがんで聞こえるため、声だけで会話を聞き取るのは難しいです。聞き取るときは、母音すら分からない穴だらけの言葉を、状況から推測して補う作業を常にしています。そのぶん頭を使い、疲れやすいのが正直なところです。
+    </p>
+
+    <h3>苦手な場面</h3>
+    <ul>
+      <li>高い音や機械音声</li>
+      <li>
+        ざわざわした場所（声が埋もれて聞き分けられません。飲み会はライブ会場くらいに聞こえます）
+      </li>
+      <li>アナウンスやマイク越しの案内</li>
+      <li>
+        後ろや横から話しかけられること（口元が見えないと、声をかけられたこと自体に気づけず、無視したように見えてしまうことがあります）
+      </li>
+      <li>電話（音声認識を使えば対応できますが、どうしても間が空きます）</li>
+    </ul>
+
+    <h3>助かる方法・自分で工夫していること</h3>
+    <ul>
+      <li>
+        <strong>音声認識アプリ</strong>を使えば、口話での会話もできます
+      </li>
+      <li>チャットやメールなど、テキストでのやりとりが一番確実です</li>
+      <li>筆談、口元が見える対面での会話</li>
+      <li>話した内容が合っているか、自分からも確認するようにしています</li>
+    </ul>
+
+    <h3 id="requests">一緒に働く方へのお願い</h3>
+    <p>次のようにしていただけると、スムーズに働けます。</p>
+    <ol class="requests">
+      <li>
+        <span class="req-title">話しかける前に合図を</span>
+        肩をたたく、手を振る、机をたたくなどで気づけます。
+      </li>
+      <li>
+        <span class="req-title">会議では音声を拾いやすく</span>
+        Bluetoothマイクなどで音声認識の精度が上がります。少人数のほうが聞き取りやすいです。
+      </li>
+      <li>
+        <span class="req-title">資料や議事メモの共有を</span>
+        事前に資料があると、固有名詞などもすぐに分かります。
+      </li>
+      <li>
+        <span class="req-title">口頭の指示はテキストでも</span>
+        チャットに一言残していただけると、確実に対応できます。
+      </li>
+      <li>
+        <span class="req-title">急ぎの連絡もチャットで</span>
+        電話よりもチャットやメッセージのほうが、早く確実に気づけます。
+      </li>
+    </ol>
+
+    <h2 id="skills">スキル・資格</h2>
+    {
+      skills.map((g) => (
+        <>
+          <h3>{g.level}</h3>
+          <ul class="skill-list">
+            {g.items.map((i) => (
+              <li>
+                <span class="mono skill-name">{i.name}</span>
+                {i.note && <span class="muted">{i.note}</span>}
+              </li>
+            ))}
+          </ul>
+        </>
+      ))
+    }
+
+    <h3>開発の進め方</h3>
+    <ul>
+      {process.map((p) => <li>{p}</li>)}
+    </ul>
+
+    <h3>資格</h3>
+    <ul class="skill-list">
+      {
+        certifications.map((c) => (
+          <li>
+            <span class="date">{c.date}</span>
+            <span>{c.name}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>
+
+<style>
+  /* 飾りのイラスト。内容は本文に書いてあるので代替テキストは空にしている */
+  .banner {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    margin-bottom: 1.5rem;
+  }
+
+  .profile {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.4rem 1.25rem;
+  }
+
+  .profile dt {
+    font-family: var(--font-mono);
+    color: var(--muted);
+  }
+
+  .profile dd {
+    margin: 0;
+  }
+
+  .line {
+    display: block;
+  }
+
+  .likes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .likes li {
+    padding: 0.05rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.92rem;
+  }
+
+  .timeline {
+    list-style: none;
+    padding-left: 1rem;
+    border-left: 2px solid var(--border);
+  }
+
+  .timeline li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    padding: 0.2rem 0;
+  }
+
+  .timeline .date {
+    min-width: 13rem;
+  }
+
+  .note {
+    padding: 0.75rem 1rem;
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+
+  /* お願いは番号付きのカードにして、1つずつ読めるようにする（番号は ol のまま読み上げられる） */
+  .requests {
+    list-style: none;
+    counter-reset: req;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  }
+
+  .requests li {
+    counter-increment: req;
+    position: relative;
+    margin: 0;
+    padding: 0.9rem 1rem 0.9rem 3.1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+  }
+
+  .requests li::before {
+    content: counter(req) / '';
+    position: absolute;
+    left: 0.9rem;
+    top: 0.95rem;
+    width: 1.6rem;
+    height: 1.6rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .req-title {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+
+  .skill-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .skill-list li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    padding: 0.35rem 0;
+    border-bottom: 1px dashed var(--border);
+  }
+
+  .skill-name {
+    min-width: 9rem;
+    font-weight: 700;
+  }
+
+  @media (max-width: 30rem) {
+    .profile {
+      grid-template-columns: 1fr;
+    }
+
+    .profile dd {
+      margin-bottom: 0.5rem;
+    }
+  }
+</style>

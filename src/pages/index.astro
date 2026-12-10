@@ -1,0 +1,230 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { profile, skills } from '../data/profile';
+import { byDateDesc, formatYm, isTodo } from '../utils';
+
+const research = (await getCollection('research', ({ data }) => import.meta.env.DEV || !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const publications = (await getCollection('publications'))
+  .filter((p) => p.data.kind !== '助成' && p.data.kind !== '卒業研究')
+  .sort(byDateDesc)
+  .slice(0, 3);
+const recent = (await getCollection('activities', ({ data }) => data.highlight)).sort(byDateDesc).slice(0, 3);
+const mainSkills = skills.slice(0, 2).flatMap((g) => g.items.map((i) => i.name));
+---
+
+<Base wide>
+  <section class="hero" aria-labelledby="hero-name">
+    <div class="hero-top">
+      <img
+        class="photo"
+        src="/images/avatar.webp"
+        width="400"
+        height="400"
+        alt={`${profile.handle}のイラスト。眼鏡をかけたボブヘアの人物が、猫をなでている`}
+      />
+      <div>
+        <p class="whoami mono" aria-hidden="true"><span class="prompt">$</span> whoami</p>
+        <h1 id="hero-name">
+          {profile.name}<span class="handle">（{profile.handle}）</span>
+        </h1>
+        <p class="affiliation">
+          {profile.affiliation.map((a) => <span>{a.includes('BRIDGE Lab.') ? <a href={profile.labUrl}>{a}</a> : a}</span>)}
+        </p>
+      </div>
+    </div>
+    <p class="catch">{profile.catch}</p>
+    <p class="intro">
+      大学院では、難聴者が雑談に参加しやすくなるよう、話し手の発言の終わりを予測して光で知らせるシステムを研究し、Raspberry
+      Pi 上で動く装置を作っています。開発サークル「UN-FROZEN」の代表としてハッカソンを主催するなど、チームでのWebアプリ開発やコンテストにも取り組んできました。
+    </p>
+    <ul class="pillars">
+      <li><a href="/research/">研究を見る</a></li>
+      <li><a href="/about/#hearing">一緒に働くときのこと</a></li>
+      <li><a href="/activities/">開発・活動の年表</a></li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="h-research">
+    <h2 id="h-research" class="section-title">研究</h2>
+    <ul class="grid">
+      {
+        research.map((r) => (
+          <li class="card">
+            <h3>
+              <a href={`/research/#${r.id}`}>{r.data.title}</a>
+            </h3>
+            <p class="muted">
+              <span class="label">{r.data.status}</span> {r.data.period}
+            </p>
+            <p>{r.data.summary}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <h3>最近の発表</h3>
+    <ul class="pub-list">
+      {
+        publications.map((p) => (
+          <li>
+            <time class="date" datetime={p.data.date}>
+              {formatYm(p.data.date)}
+            </time>
+            <span>
+              {p.data.venue}
+              {p.data.award && <span class="label">受賞：{p.data.award}</span>}
+              {p.data.note && <span class="muted">（{p.data.note}）</span>}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+    <p><a href="/research/#publications">発表・受賞・助成の一覧へ</a></p>
+  </section>
+
+  <section class="section" aria-labelledby="h-recent">
+    <h2 id="h-recent" class="section-title">主な活動</h2>
+    <ul class="grid">
+      {
+        recent.map((a) => (
+          <li class="card">
+            <p class="date">
+              <time datetime={a.data.date}>{formatYm(a.data.date)}</time> ・ {a.data.kind}
+            </p>
+            <h3>{a.data.title}</h3>
+            <p class="muted">{a.data.event}</p>
+            {a.data.role && !isTodo(a.data.role) && <p>担当：{a.data.role}</p>}
+          </li>
+        ))
+      }
+    </ul>
+    <p><a href="/activities/">すべての活動を見る</a></p>
+  </section>
+
+  <section class="section" aria-labelledby="h-skills">
+    <h2 id="h-skills" class="section-title">スキル</h2>
+    <ul class="tags big">
+      {mainSkills.map((s) => <li>{s}</li>)}
+    </ul>
+    <p>
+      研究では Raspberry Pi 5 上での実装、会話分析（ELAN）、ユーザー実験の設計も行っています。
+      <a href="/about/#skills">スキル・資格の詳細へ</a>
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="h-contact">
+    <h2 id="h-contact" class="section-title">連絡先</h2>
+    <p>
+      ご質問やご連絡は、ページ下部のメールまたはXからお気軽にどうぞ。電話よりも、メールやチャットでのやりとりのほうが確実にお返事できます。
+    </p>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-block: 1rem 1rem;
+  }
+
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-top .affiliation {
+    margin-bottom: 0;
+  }
+
+  .photo {
+    width: 8.5rem;
+    height: 8.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--accent);
+    flex-shrink: 0;
+  }
+
+  .whoami {
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .prompt {
+    color: var(--accent);
+  }
+
+  .handle {
+    font-size: 0.6em;
+    font-weight: 400;
+    color: var(--muted);
+    margin-left: 0.2em;
+  }
+
+  .affiliation {
+    display: flex;
+    flex-direction: column;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .catch {
+    font-size: clamp(1.15rem, 1rem + 0.8vw, 1.45rem);
+    font-weight: 700;
+    line-height: 1.6;
+    border-left: 4px solid var(--accent);
+    padding-left: 1rem;
+    max-width: 40rem;
+  }
+
+  .intro {
+    max-width: var(--measure);
+  }
+
+  .pillars {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pillars a {
+    display: inline-block;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .pillars a:hover {
+    background: var(--accent-soft);
+  }
+
+  .pillars a::after {
+    content: ' →' / '';
+    font-family: var(--font-mono);
+  }
+
+  .pub-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .pub-list li {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 0.75rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px dashed var(--border);
+  }
+
+  .big li {
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+</style>

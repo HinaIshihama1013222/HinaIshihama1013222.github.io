@@ -1,0 +1,351 @@
+---
+/**
+ * 英語版（1ページ）。用語は HAI 2026 ワークショップでの英語発表の言い回しにそろえる。
+ * 日本語で発表した論文の英題は自分で訳したもの（公式の英題ではない）なので、そう明記する。
+ */
+import Base from '../../layouts/Base.astro';
+import Email from '../../components/Email.astro';
+import { profile } from '../../data/profile';
+
+type Pub = {
+  date: string;
+  title: string;
+  /** 日本語で発表したものは true（英題は自分の訳） */
+  translated?: boolean;
+  authors: string;
+  venue: string;
+  bib?: string;
+  note?: string;
+  url?: string;
+  /** 関連ページ（大学のお知らせなど） */
+  news?: string;
+};
+
+const publications: Pub[] = [
+  {
+    date: '2026-11',
+    title:
+      'Visualizing Turn-End Prediction to Support Hard-of-Hearing Participation in Casual Conversation: A Wizard-of-Oz Study of Triadic Conversation',
+    authors: 'Hina Ishihama, Kohei Kikuchi, Chiemi Watanabe',
+    venue:
+      'SignHAI 2026: Moving Towards Inclusive Sign Language Dialogue and Turn-taking (workshop at HAI 2026)',
+    note: 'Oral presentation in English',
+    url: 'https://sites.google.com/kyoto-u.ac.jp/signhai2026/',
+  },
+  {
+    date: '2026-09',
+    title: 'Communication access in casual conversation using a turn-end prediction model',
+    translated: true,
+    authors: 'Hina Ishihama, Kohei Kikuchi, Chiemi Watanabe',
+    venue: 'Human Interface Symposium 2026',
+    note: 'Outstanding Presentation Award (selected by judges)',
+    url: 'https://jp.his.gr.jp/symposium/award2026/',
+    news: 'https://www.info.a.tsukuba-tech.ac.jp/news/topics/post-598/',
+  },
+  {
+    date: '2026-03',
+    title: 'Evaluation of a turn-end prediction system for conversation participation of hard-of-hearing people in casual conversation',
+    translated: true,
+    authors: 'Hina Ishihama, Kohei Kikuchi',
+    venue: 'IEICE Technical Committee on Well-being Information Technology (WIT) / IPSJ SIG Accessibility (AAC)',
+    bib: 'IEICE Technical Report, vol. 125, no. 403, WIT2025-26, pp. 36-40, 2026.',
+    url: 'https://www.ieice.org/publications/search/summary.php?id=143244&tbl=ken&lang=jp',
+  },
+  {
+    date: '2025-08',
+    title: 'An accessibility study on supporting turn-taking for hard-of-hearing people in casual conversation',
+    translated: true,
+    authors: 'Hina Ishihama, Kohei Kikuchi',
+    venue: 'IEICE Technical Committee on Human Communication Science (HCS)',
+    bib: 'IEICE Technical Report, vol. 125, no. 153, HCS2025-35, pp. 1-4, 2025.',
+    url: 'https://www.ieice.org/publications/search/summary.php?id=138635&tbl=ken&lang=jp',
+  },
+  {
+    date: '2025-03',
+    title:
+      'Evaluation of communication support between deaf/hard-of-hearing and hearing people using a speech recognition system with microphone-array sound source localization',
+    translated: true,
+    authors: 'Hina Ishihama et al. (7 authors)',
+    venue: 'IPSJ SIG Accessibility (27th meeting)',
+    bib: 'IPSJ SIG Technical Report, vol. 2025-AAC-27, no. 9, pp. 1-8, 2025.',
+    note: 'Joint research with Pixie Dust Technologies, Inc.',
+    url: 'https://ipsj.ixsq.nii.ac.jp/records/2001036',
+  },
+];
+
+const ym = (d: string) => d.replace('-', '.');
+---
+
+<Base
+  lang="en"
+  title="English"
+  description="Portfolio of Hina Ishihama (Kurohina), a master's student researching turn-end prediction to support hard-of-hearing people in casual conversation."
+>
+  <div class="prose">
+    <div class="hero">
+      <img
+        class="avatar"
+        src="/images/avatar.webp"
+        width="400"
+        height="400"
+        alt="Illustration of Kurohina: a person with a bob haircut and glasses, petting a cat"
+      />
+      <h1>{profile.nameEn} <span class="handle">({profile.handleEn})</span></h1>
+    </div>
+    <p class="lead">
+      Master's student at Tsukuba University of Technology (NTUT), Japan. I am interested in building things that solve
+      real problems and in making work more efficient.
+    </p>
+    <p class="note">
+      This is a one-page summary in English. The main site is in Japanese:{' '}
+      <a href="/" hreflang="ja" lang="ja">日本語のサイト</a>.
+    </p>
+
+    <h2 id="about">About me</h2>
+    <dl class="profile">
+      <dt>Affiliation</dt>
+      <dd>
+        Graduate School of Technology and Science, Division of Industrial Technology, Tsukuba University of Technology
+        (master's course, 1st year, 2026–2028)<br
+        /><a href={profile.labUrl}>BRIDGE Lab.</a> (website in Japanese)
+      </dd>
+      <dt>Education</dt>
+      <dd>
+        Bachelor's degree, Department of Industrial Information, Faculty of Industrial Technology, Tsukuba
+        University of Technology (2026)
+      </dd>
+      <dt>Research</dt>
+      <dd>Supporting hard-of-hearing people's participation in casual conversation</dd>
+    </dl>
+    <p>
+      I was born with sensorineural hearing loss, and I use speech-recognition apps and text chat in my research and
+      development work. I started programming in high school
+      and have led a student developer club, UN-FROZEN, that organized hackathons. I have also taken part in team
+      development camps and data anonymization contests (PWS Cup), and built solo projects for my courses, such as a
+      book-lending web app with my own database design and an RPG in Unity.
+    </p>
+
+    <h2 id="research">Research</h2>
+
+    <h3>Visualizing turn-end prediction to support hard-of-hearing people in casual conversation</h3>
+    <p class="meta"><span class="label">Ongoing</span> <span class="muted">2024 – present</span></p>
+    <p>
+      In casual conversation with three or more people, hard-of-hearing (HH) people often miss the chance to take the
+      floor. Hearing people use auditory turn-yielding cues, such as prosody, to project when the current turn will end
+      and start speaking right away. HH people have only limited access to these cues. Automatic speech recognition
+      (ASR) captions help with the content, but they arrive late and do not tell you <em>when</em> you can start
+      speaking.
+    </p>
+    <p>
+      In a preliminary study using conversation analysis in ELAN, the HH participant took about 2 to 3 seconds to
+      start speaking after a possible turn end, so others often started speaking first.
+    </p>
+    <p>
+      To make the end of a turn visible in advance, each speaker wears an LED on the chest. It is bright while the person
+      is speaking, gradually dims as the turn approaches its end, and turns off when the turn is over. Because it can be
+      seen in peripheral vision, HH people do not need to look away from the speaker's face. The final system runs
+      enrollment-free speaker identification and MaAI, a turn-end prediction engine based on Voice Activity Projection
+      (VAP), on a Raspberry Pi 5, without an external server.
+    </p>
+    <p>
+      To test the effect of the visual cue itself, separately from prediction errors, I first ran a Wizard-of-Oz study in
+      which the speakers controlled their own LEDs with a knob. In preliminary results from triadic conversations (one HH
+      and two hearing participants per group), the LED worked well as a cue for <em>who is speaking</em>, while the
+      advance signal of <em>when a turn is ending</em> was hard to produce by hand. Next, I will examine automatic
+      prediction with MaAI.
+    </p>
+    <h4>My role</h4>
+    <ul>
+      <li>Research idea and problem setting, based on my own experience</li>
+      <li>Conversation analysis (annotating speech and gaze in ELAN)</li>
+      <li>Design and implementation of the LED device and system (Python, Raspberry Pi 5)</li>
+      <li>Experiment design and sessions, questionnaire analysis</li>
+      <li>Writing and presenting (oral presentation in English at an international workshop)</li>
+    </ul>
+
+    <h3>Evaluating speaker-aware ASR captions for deaf/hard-of-hearing and hearing people</h3>
+    <p class="meta"><span class="label">Completed</span> <span class="muted">2024 – 2025</span></p>
+    <p>
+      In multi-party conversation, ASR captions tend to become a single stream, making it hard to tell who said what.
+      In joint research with Pixie Dust Technologies, Inc., we used their speech recognition system with
+      microphone-array sound source localization and compared three caption layouts in conversations among one
+      deaf/hard-of-hearing participant and three hearing participants, using subjective ratings and the NASA-TLX. The
+      results suggested that showing who is speaking may improve participation in multi-party conversation. I led the
+      experiment, the analysis, and the writing as the first author, under the guidance of faculty members.
+    </p>
+
+    <h2 id="publications">Publications and awards</h2>
+    <p class="muted small">
+      Papers marked “in Japanese” were presented in Japanese; their English titles are my own translations.
+    </p>
+    <ol class="pubs" reversed>
+      {
+        publications.map((p) => (
+          <li>
+            <span class="date">{ym(p.date)}</span>
+            <div>
+              <p class="pub-title">
+                {p.url ? <a href={p.url}>{p.title}</a> : p.title}
+                {p.translated && <span class="label">in Japanese</span>}
+              </p>
+              <p class="muted">
+                {p.authors}. {p.venue}.{p.bib && <> {p.bib}</>}
+              </p>
+              {p.note && (
+                <p class="pub-note">
+                  {p.note}
+                  {p.news && (
+                    <>
+                      {' '}
+                      (<a href={p.news} hreflang="ja">university news, in Japanese</a>)
+                    </>
+                  )}
+                </p>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <h3>Grant</h3>
+    <ul>
+      <li>2026.04 — Sasakawa Scientific Research Grant, The Japan Science Society (FY2026)</li>
+    </ul>
+
+    <h2 id="skills">Skills</h2>
+    <dl class="profile">
+      <dt>Frequently used</dt>
+      <dd>Python, JavaScript, HTML / CSS</dd>
+      <dt>Used in projects</dt>
+      <dd>Node.js, PostgreSQL, SQLite, Git / GitHub</dd>
+      <dt>Research</dt>
+      <dd>Raspberry Pi 5, ELAN, user study design</dd>
+      <dt>Certifications</dt>
+      <dd>
+        Fundamental Information Technology Engineer Examination (2022), IT Passport (2021), Guide helper training for
+        people with visual impairments, general course (2025)
+      </dd>
+    </dl>
+
+    <h2 id="working-with-me">Working with me</h2>
+    <ul>
+      <li>Text (chat or email) is the most reliable way to reach me. I prefer it to phone calls.</li>
+      <li>In meetings, I use a speech-recognition app. A clear microphone and shared materials help a lot.</li>
+      <li>Please get my attention before talking to me, for example by waving or tapping my shoulder.</li>
+    </ul>
+
+    <h2 id="contact">Contact</h2>
+    <dl class="profile">
+      <dt>Email</dt>
+      <dd><Email /></dd>
+      <dt>GitHub</dt>
+      <dd><a href={profile.github}>{profile.githubUser}</a></dd>
+      <dt>X</dt>
+      <dd><a href={profile.x}>@{profile.xUser}</a> (mostly in Japanese)</dd>
+    </dl>
+  </div>
+</Base>
+
+<style>
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+
+  .hero h1 {
+    margin: 0;
+  }
+
+  .avatar {
+    width: 6.5rem;
+    height: 6.5rem;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+  }
+
+  .lead {
+    margin-top: 1.25rem;
+  }
+
+  .handle {
+    font-size: 0.6em;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .note {
+    padding: 0.75rem 1rem;
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+
+  .profile {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.4rem 1.25rem;
+  }
+
+  .profile dt {
+    font-family: var(--font-mono);
+    color: var(--muted);
+  }
+
+  .profile dd {
+    margin: 0;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .small {
+    font-size: 0.9rem;
+  }
+
+  .pubs {
+    list-style: none;
+    padding: 0;
+  }
+
+  .pubs li {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px dashed var(--border);
+  }
+
+  .pubs p {
+    margin: 0 0 0.25rem;
+  }
+
+  .pub-title {
+    font-weight: 700;
+  }
+
+  .pub-title .label {
+    margin-left: 0.5rem;
+    font-weight: 400;
+  }
+
+  .pub-note {
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 30rem) {
+    .profile,
+    .pubs li {
+      grid-template-columns: 1fr;
+    }
+
+    .profile dd {
+      margin-bottom: 0.5rem;
+    }
+  }
+</style>

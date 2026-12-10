@@ -1,0 +1,73 @@
+---
+/**
+ * ライト／ダークの切り替え。初期状態は OS の設定に従い、押すと逆のテーマに固定する。
+ * もう一度 OS に合わせたいときは「自動」に戻す（3つの状態を順に切り替える）。
+ */
+const { lang = 'ja' } = Astro.props as { lang?: 'ja' | 'en' };
+---
+
+<button class="theme-toggle" type="button" data-theme-toggle>
+  <span aria-hidden="true" class="icon">◐</span>
+  <span>{lang === 'en' ? 'Theme: ' : 'テーマ：'}<span data-theme-label>{lang === 'en' ? 'Auto' : '自動'}</span></span>
+</button>
+
+<script>
+  const order = ['auto', 'light', 'dark'] as const;
+  type Mode = (typeof order)[number];
+  const labels: Record<Mode, string> =
+    document.documentElement.lang === 'en'
+      ? { auto: 'Auto', light: 'Light', dark: 'Dark' }
+      : { auto: '自動', light: 'ライト', dark: 'ダーク' };
+
+  const read = (): Mode => {
+    try {
+      const v = localStorage.getItem('theme');
+      return v === 'light' || v === 'dark' ? v : 'auto';
+    } catch {
+      return 'auto';
+    }
+  };
+
+  const apply = (mode: Mode) => {
+    const root = document.documentElement;
+    if (mode === 'auto') delete root.dataset.theme;
+    else root.dataset.theme = mode;
+    try {
+      if (mode === 'auto') localStorage.removeItem('theme');
+      else localStorage.setItem('theme', mode);
+    } catch {
+      /* 保存できなくても表示は切り替える */
+    }
+    document.querySelectorAll('[data-theme-label]').forEach((el) => (el.textContent = labels[mode]));
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+    apply(read());
+    btn.addEventListener('click', () => {
+      const next = order[(order.indexOf(read()) + 1) % order.length];
+      apply(next);
+    });
+  });
+</script>
+
+<style>
+  .theme-toggle {
+    font: inherit;
+    font-size: 0.85rem;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.3rem 0.8rem;
+    min-height: 2.25rem;
+    cursor: pointer;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--accent);
+  }
+
+  .icon {
+    margin-right: 0.3em;
+  }
+</style>
