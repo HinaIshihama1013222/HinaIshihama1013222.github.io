@@ -28,7 +28,8 @@ export const profile = {
 };
 
 export const education = [
-  { period: '', text: '茨城県立霞ケ浦ろう学校 幼稚部・小学部' },
+  { period: '2008.04 – 2016.03', text: '茨城県立霞ケ浦ろう学校 幼稚部・小学部' },
+  { period: '2016.04 – 2019.03', text: '筑波大学附属聴覚特別支援学校 中学部' },
   { period: '2019.04 – 2022.03', text: '筑波大学附属聴覚特別支援学校 高等部 普通科' },
   { period: '2022.04 – 2026.03', text: '筑波技術大学 産業技術学部 産業情報学科 情報科学コース' },
   { period: '2026.04 – 2028.03（予定）', text: '筑波技術大学大学院 技術科学研究科 産業技術学専攻' },
@@ -42,7 +43,7 @@ export const skills: SkillGroup[] = [
     items: [
       { name: 'Python', note: '約3年。高校でゲーム制作、研究でデータ分析、Raspberry Pi での実装' },
       { name: 'JavaScript', note: '約2年半。開発サークルでWebアプリをチーム開発' },
-      { name: 'HTML / CSS', note: 'Webアプリ開発、このサイト' },
+      { name: 'HTML / CSS', note: 'Webアプリ開発' },
     ],
   },
   {

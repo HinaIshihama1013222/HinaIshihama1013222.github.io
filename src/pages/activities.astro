@@ -37,7 +37,7 @@ const shownTech = (t: string[]) => t.filter((x) => !isTodo(x));
           <ol class="timeline">
             {items.map(({ entry, Content }) => (
               <li class="item">
-                <details>
+                <details open={entry.data.highlight}>
                 <summary>
                   <span class="head">
                     <time class="date" datetime={entry.data.date}>
@@ -73,7 +73,6 @@ const shownTech = (t: string[]) => t.filter((x) => !isTodo(x));
         </section>
       ))
     }
-    <p class="muted more">このほかにも、開発サークル内のハッカソンなどに多数参加しています。</p>
   </section>
 
   <section aria-labelledby="h-intern" class="section">
@@ -206,10 +205,6 @@ const shownTech = (t: string[]) => t.filter((x) => !isTodo(x));
     margin-top: 0.75rem;
     padding-top: 0.75rem;
     border-top: 1px dashed var(--border);
-  }
-
-  .more {
-    margin-top: 1rem;
   }
 
   .role {
