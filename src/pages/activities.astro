@@ -78,35 +78,28 @@ const shownTech = (t: string[]) => t.filter((x) => !isTodo(x));
   <section aria-labelledby="h-intern" class="section">
     <h2 id="h-intern" class="section-title">インターンシップ</h2>
     <p class="muted">分野の異なる会社のプログラムに参加し、障がいやデザイン、コンサルティング、SEの仕事にふれてきました。</p>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="インターンシップの一覧表（横にスクロールできます）">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">時期</th>
-            <th scope="col">参加先</th>
-            <th scope="col">内容</th>
-          </tr>
-        </thead>
-        <tbody>
-          {
-            internships.map(({ entry, Content }) => (
-              <tr>
-                <td class="date">{period(entry.data)}</td>
-                <th scope="row">{entry.data.event}</th>
-                <td>
-                  {entry.data.title}
-                  {entry.body?.trim() && (
-                    <div class="desc small">
-                      <Content />
-                    </div>
-                  )}
-                </td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
-    </div>
+    <ol class="interns">
+      {
+        internships.map(({ entry, Content }) => (
+          <li class="intern">
+            <p class="intern-meta">
+              <time class="date" datetime={entry.data.date}>
+                {period(entry.data)}
+              </time>
+              <span class="org">{entry.data.event}</span>
+            </p>
+            <div class="intern-main">
+              <h3 class="intern-title">{entry.data.title}</h3>
+              {entry.body?.trim() && (
+                <div class="desc small">
+                  <Content />
+                </div>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
   </section>
 </Base>
 
@@ -277,8 +270,53 @@ const shownTech = (t: string[]) => t.filter((x) => !isTodo(x));
     color: var(--muted);
   }
 
-  tbody th {
+  /* インターンは表ではなくリストにして、スマホでは縦に積み、広い画面では「時期・参加先」と「内容」を横に並べる */
+  .interns {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+  }
+
+  .intern {
+    padding-block: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .intern:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .intern-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 0.75rem;
+    margin: 0 0 0.35rem;
+  }
+
+  .org {
     font-weight: 700;
-    min-width: 10rem;
+  }
+
+  .intern-title {
+    font-size: 1rem;
+    margin: 0;
+  }
+
+  .intern-main .desc :global(p) {
+    margin: 0.4rem 0 0;
+  }
+
+  @media (min-width: 48rem) {
+    .intern {
+      display: grid;
+      grid-template-columns: 15rem 1fr;
+      gap: 1.5rem;
+    }
+
+    .intern-meta {
+      flex-direction: column;
+      margin: 0;
+    }
   }
 </style>

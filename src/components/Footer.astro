@@ -21,10 +21,38 @@ const updatedIso = updated.toLocaleDateString('sv-SE', tz); // YYYY-MM-DD
 const updatedJa = updated.toLocaleDateString('ja-JP', { ...tz, year: 'numeric', month: 'long', day: 'numeric' });
 const updatedEn = updated.toLocaleDateString('en-US', { ...tz, year: 'numeric', month: 'long', day: 'numeric' });
 const year = updatedIso.slice(0, 4);
+
+// ページの下まで読んだあと、上に戻らずに別のページへ移れるようにする
+const links = en
+  ? [
+      { href: '/en/', label: 'English (top)' },
+      { href: '/', label: '日本語', lang: 'ja' },
+    ]
+  : [
+      { href: '/', label: 'トップ' },
+      { href: '/about/', label: 'About' },
+      { href: '/research/', label: 'Research' },
+      { href: '/activities/', label: 'Activities' },
+      { href: '/site/', label: 'このサイトについて' },
+      { href: '/en/', label: 'English', lang: 'en' },
+    ];
 ---
 
 <footer class="site-footer">
   <div class="inner">
+    <nav class="foot-nav" aria-label={en ? 'Site (footer)' : 'サイト内（ページの下）'}>
+      <ul>
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href} hreflang={l.lang} lang={l.lang}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
     <h2 class="visually-hidden">{en ? 'Contact' : '連絡先'}</h2>
     <ul class="contacts">
       <li><span class="key">mail</span><Email /></li>
@@ -49,7 +77,7 @@ const year = updatedIso.slice(0, 4);
         <>
           <p class="copy">
             © {year}
-            {profile.name}（{profile.handle}）・<a href="/site/">このサイトについて</a>
+            {profile.name}（{profile.handle}）
           </p>
           <p class="copy">
             最終更新：<time datetime={updatedIso}>{updatedJa}</time>
@@ -71,6 +99,21 @@ const year = updatedIso.slice(0, 4);
   .inner {
     width: min(100% - 2.5rem, 60rem);
     margin-inline: auto;
+  }
+
+  .foot-nav ul {
+    list-style: none;
+    padding: 0 0 1rem;
+    margin: 0 0 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .foot-nav a {
+    display: inline-block;
+    padding: 0.35rem 0;
   }
 
   .contacts {
