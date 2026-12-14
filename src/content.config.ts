@@ -59,6 +59,14 @@ const publications = defineCollection({
     authors: z.string().optional(),
     bib: z.string().optional(),
     note: z.string().optional(),
+    /** 発表した日（例：2026年9月17日） */
+    presentedOn: z.string().optional(),
+    /** 発表した場所 */
+    place: z.string().optional(),
+    /** 発表の形式（口頭発表、対話発表など） */
+    format: z.string().optional(),
+    /** 内容の短い説明（自分の言葉で1〜2文） */
+    summary: z.string().optional(),
     award: z.string().optional(),
     url: z.url().optional(),
     /** 発表資料（Speaker Deck や Canva の公開リンクなど。共著者の了承を得たものだけ） */

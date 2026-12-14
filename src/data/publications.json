@@ -7,7 +7,11 @@
     "title": "Visualizing Turn-End Prediction to Support Hard-of-Hearing Participation in Casual Conversation: A Wizard-of-Oz Study of Triadic Conversation",
     "authors": "Hina Ishihama, Kohei Kikuchi, Chiemi Watanabe",
     "note": "英語で口頭発表（通訳あり）",
-    "url": "https://sites.google.com/kyoto-u.ac.jp/signhai2026/"
+    "url": "https://sites.google.com/kyoto-u.ac.jp/signhai2026/",
+    "presentedOn": "2026年11月16日",
+    "place": "立命館いばらきフューチャープラザ（大阪府茨木市）",
+    "format": "英語で口頭発表（通訳あり）",
+    "summary": "胸元のLEDで発言の終わりを知らせる合図の効果を、話し手が手元のつまみでLEDを操作するWizard-of-Oz法で調べました。難聴者10名・聴者17名の実験で、LEDは主に「誰が話しているか」の手がかりとして使われ、会話の輪に入りづらいと感じる度合いが下がる傾向が見られました。"
   },
   {
     "id": "his2026",
@@ -24,7 +28,11 @@
         "label": "大学のお知らせ（受賞の紹介）",
         "url": "https://www.info.a.tsukuba-tech.ac.jp/news/topics/post-598/"
       }
-    ]
+    ],
+    "presentedOn": "2026年9月17日",
+    "place": "岡山大学 津島キャンパス（岡山市）",
+    "format": "対話発表",
+    "summary": "話し手の発言がもうすぐ終わることを胸元のLEDで知らせるシステムと、合図そのものの効果を確かめたWizard-of-Oz法の実験について発表しました。"
   },
   {
     "id": "sasakawa2026",
@@ -32,7 +40,8 @@
     "kind": "助成",
     "venue": "笹川科学研究助成（日本科学協会）",
     "title": "令和8年度 笹川科学研究助成に採択",
-    "note": "発話終了予測の可視化による難聴者の雑談参加支援の研究"
+    "note": "発話終了予測の可視化による難聴者の雑談参加支援の研究",
+    "summary": "発話終了予測の可視化によって、難聴者が雑談に参加しやすくなるかを調べる研究で採択されました。"
   },
   {
     "id": "thesis2026",
@@ -41,7 +50,8 @@
     "venue": "筑波技術大学 産業技術学部 産業情報学科 卒業研究",
     "title": "難聴者の雑談における会話参加保障に関するアクセシビリティ研究",
     "authors": "石濱 日菜（指導教員：菊地 浩平）",
-    "url": "https://www.info.a.tsukuba-tech.ac.jp/wp-content/uploads/2026/03/221107.pdf"
+    "url": "https://www.info.a.tsukuba-tech.ac.jp/wp-content/uploads/2026/03/221107.pdf",
+    "summary": "声の高さと大きさから発言の終わりを予測するモデルをランダムフォレストとLSTMで自作し、Raspberry Pi 5 上で動くプロトタイプを作って評価しました。"
   },
   {
     "id": "wit2026",
@@ -51,7 +61,11 @@
     "title": "難聴者の雑談における会話参加保障のための発話終了予測システム評価",
     "authors": "石濱 日菜、菊地 浩平",
     "bib": "電子情報通信学会技術研究報告, vol. 125, no. 403, WIT2025-26, pp. 36-40, 2026.",
-    "url": "https://www.ieice.org/publications/search/summary.php?id=143244&tbl=ken&lang=jp"
+    "url": "https://www.ieice.org/publications/search/summary.php?id=143244&tbl=ken&lang=jp",
+    "presentedOn": "2026年3月16日",
+    "place": "筑波技術大学 春日キャンパス（茨城県つくば市）",
+    "format": "口頭発表",
+    "summary": "卒業研究で作った発話終了予測システムを、整ったテストデータと3人の雑談の録音で評価し、雑談では声や雑音が混ざることで精度が下がることを報告しました。"
   },
   {
     "id": "hcs2025",
@@ -61,7 +75,11 @@
     "title": "難聴者の雑談における発言順番取得支援に関するアクセシビリティ研究",
     "authors": "石濱 日菜、菊地 浩平",
     "bib": "電子情報通信学会技術研究報告, vol. 125, no. 153, HCS2025-35, pp. 1-4, 2025.",
-    "url": "https://www.ieice.org/publications/search/summary.php?id=138635&tbl=ken&lang=jp"
+    "url": "https://www.ieice.org/publications/search/summary.php?id=138635&tbl=ken&lang=jp",
+    "presentedOn": "2025年8月20日",
+    "place": "京都大学 吉田キャンパス（京都市）",
+    "format": "口頭発表",
+    "summary": "聴者2名と難聴者1名の雑談を録画して発話と視線を分析し、難聴者が自分から話し始めるまでに約2〜3秒かかっていることなど、発言の順番を取る難しさを報告しました。"
   },
   {
     "id": "aac2025",
@@ -72,6 +90,9 @@
     "authors": "石濱 日菜、船山 滉介、設楽 明寿、加藤 伸子、川田 夏希、羽原 恭寛、白石 優旗",
     "bib": "研究報告アクセシビリティ（AAC）, vol. 2025-AAC-27, no. 9, pp. 1-8, 2025.",
     "note": "ピクシーダストテクノロジーズ株式会社との共同研究",
-    "url": "https://ipsj.ixsq.nii.ac.jp/records/2001036"
+    "url": "https://ipsj.ixsq.nii.ac.jp/records/2001036",
+    "place": "筑波技術大学 春日キャンパス（茨城県つくば市）",
+    "format": "口頭発表",
+    "summary": "話者の位置が分かる音声認識字幕の表示方法3種類を、ろう・難聴者1名と聴者3名の会話で比べ、話者を区別して見せることが会話への参加の質を高める可能性を示しました。"
   }
 ]

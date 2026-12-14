@@ -18,7 +18,6 @@ export const profile = {
   githubUser: 'HinaIshihama1013222',
   x: 'https://x.com/every_Kurohina',
   xUser: 'every_Kurohina',
-  repo: 'https://github.com/HinaIshihama1013222/HinaIshihama1013222.github.io',
   /**
    * メールアドレスはスパム対策で、ユーザー名を逆順にして持ち、ブラウザ上で組み立てる。
    * 学内アドレス（2028年3月の修了まで有効。修了前に差し替える） a263102 → 201362a

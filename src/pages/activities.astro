@@ -9,11 +9,27 @@ const withContent = await Promise.all(all.map(async (a) => ({ entry: a, ...(awai
 const devWork = withContent.filter(({ entry }) => entry.data.kind !== 'インターン');
 const internships = withContent.filter(({ entry }) => entry.data.kind === 'インターン');
 
+// 研究の発表・助成も年表に混ぜる（中身は Research ページにあるので、ここでは1行だけ見せてリンクする）
+const pubs = (await getCollection('publications')).map((p) => ({ type: 'pub' as const, date: p.data.date, pub: p }));
+const pubLabel = (k: string) => (k === '国内発表' ? '学会発表' : k);
+
+// 種類のタグを分野ごとに色分けする（文字でも種類が分かるので、色だけに頼らない）
+const category = (kind: string) => {
+  if (['ハッカソン', 'チーム開発', '個人開発'].includes(kind)) return 'dev';
+  if (['発表', '主催', '展示'].includes(kind)) return 'talk';
+  if (kind === 'コンテスト') return 'contest';
+  return 'research';
+};
+type Row = { type: 'act'; date: string; act: (typeof devWork)[number] } | (typeof pubs)[number];
+const rows: Row[] = [...devWork.map((a) => ({ type: 'act' as const, date: a.entry.data.date, act: a })), ...pubs].sort((a, b) =>
+  b.date.localeCompare(a.date),
+);
+
 // 年ごとにまとめる
-const byYear = new Map<string, typeof devWork>();
-for (const item of devWork) {
-  const y = item.entry.data.date.slice(0, 4);
-  byYear.set(y, [...(byYear.get(y) ?? []), item]);
+const byYear = new Map<string, Row[]>();
+for (const row of rows) {
+  const y = row.date.slice(0, 4);
+  byYear.set(y, [...(byYear.get(y) ?? []), row]);
 }
 
 const period = (d: { date: string; end?: string }) => (d.end ? `${formatYm(d.date)} – ${formatYm(d.end)}` : formatYm(d.date));
@@ -35,7 +51,38 @@ const shownTech = (t: string[]) => t.filter((x) => !isTodo(x));
             {year}
           </h3>
           <ol class="timeline">
-            {items.map(({ entry, Content }) => (
+            {items.map((row) =>
+              row.type === 'pub' ? (
+              <li class="item research">
+                <details>
+                <summary>
+                  <span class="head">
+                    <time class="date" datetime={row.pub.data.date}>
+                      {formatYm(row.pub.data.date)}
+                    </time>
+                    <span class={`label cat-${category(pubLabel(row.pub.data.kind))}`}>{pubLabel(row.pub.data.kind)}</span>
+                    <span class="muted">{row.pub.data.venue}</span>
+                  </span>
+                  <span class="title">{row.pub.data.title}</span>
+                  {row.pub.data.award && <span class="award">受賞：{row.pub.data.award}</span>}
+                </summary>
+                <div class="detail">
+                  {(row.pub.data.presentedOn || row.pub.data.place || row.pub.data.format) && (
+                    <dl class="pub-meta">
+                      {row.pub.data.presentedOn && (<><dt>日付</dt><dd>{row.pub.data.presentedOn}</dd></>)}
+                      {row.pub.data.place && (<><dt>場所</dt><dd>{row.pub.data.place}</dd></>)}
+                      {row.pub.data.format && (<><dt>形式</dt><dd>{row.pub.data.format}</dd></>)}
+                    </dl>
+                  )}
+                  {row.pub.data.summary && <p class="pub-summary">{row.pub.data.summary}</p>}
+                  <ul class="pub-links">
+                    {row.pub.data.url && <li><a href={row.pub.data.url}>{row.pub.data.kind === '助成' ? '採択の情報' : '論文・発表のページ'}</a></li>}
+                    <li><a href={`/research/#pub-${row.pub.id}`}>Research ページで詳しく見る</a></li>
+                  </ul>
+                </div>
+                </details>
+              </li>
+              ) : (() => { const { entry, Content } = row.act; return (
               <li class="item">
                 <details open={entry.data.highlight}>
                 <summary>
@@ -43,7 +90,7 @@ const shownTech = (t: string[]) => t.filter((x) => !isTodo(x));
                     <time class="date" datetime={entry.data.date}>
                       {period(entry.data)}
                     </time>
-                    <span class="label">{entry.data.kind}</span>
+                    <span class={`label cat-${category(entry.data.kind)}`}>{entry.data.kind}</span>
                     <span class="muted">{entry.data.event}</span>
                   </span>
                   <span class="title">{entry.data.title}</span>
@@ -68,7 +115,8 @@ const shownTech = (t: string[]) => t.filter((x) => !isTodo(x));
                 </div>
                 </details>
               </li>
-            ))}
+              ); })()
+            )}
           </ol>
         </section>
       ))
@@ -263,6 +311,62 @@ const shownTech = (t: string[]) => t.filter((x) => !isTodo(x));
     margin-top: 0.4rem;
     font-size: 0.9rem;
     color: var(--muted);
+  }
+
+  /* 研究の発表は開かずに、Research ページの該当箇所へリンクする */
+  .award {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .pub-meta {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.2rem 1rem;
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .pub-meta dt {
+    color: var(--muted);
+  }
+
+  .pub-meta dd {
+    margin: 0;
+  }
+
+  .pub-summary {
+    margin: 0.6rem 0 0;
+  }
+
+  .pub-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    list-style: none;
+    margin: 0.6rem 0 0;
+    padding: 0;
+    font-size: 0.95rem;
+  }
+
+  /* 種類のタグの色分け（開発・研究・発表・コンテスト） */
+  .cat-dev {
+    background: var(--tag-dev);
+  }
+
+  .cat-research {
+    background: var(--tag-research);
+  }
+
+  .cat-talk {
+    background: var(--tag-talk);
+  }
+
+  .cat-contest {
+    background: var(--tag-contest);
   }
 
   .small {
