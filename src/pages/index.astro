@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 import { profile, skills } from '../data/profile';
 import { byDateDesc, formatYm, isTodo } from '../utils';
 
@@ -33,6 +34,7 @@ const mainSkills = skills.slice(0, 2).flatMap((g) => g.items.map((i) => i.name))
         <p class="affiliation">
           {profile.affiliation.map((a) => <span>{a.includes('BRIDGE Lab.') ? <a href={profile.labUrl}>{a}</a> : a}</span>)}
         </p>
+        <SocialLinks />
       </div>
     </div>
     <p class="catch">{profile.catch}</p>
@@ -114,12 +116,6 @@ const mainSkills = skills.slice(0, 2).flatMap((g) => g.items.map((i) => i.name))
     </p>
   </section>
 
-  <section class="section" aria-labelledby="h-contact">
-    <h2 id="h-contact" class="section-title">連絡先</h2>
-    <p>
-      ご質問やご連絡は、ページ下部のメールまたはXからお気軽にどうぞ。電話よりも、メールやチャットでのやりとりのほうが確実にお返事できます。
-    </p>
-  </section>
 </Base>
 
 <style>

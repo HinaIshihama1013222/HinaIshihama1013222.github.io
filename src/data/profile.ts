@@ -15,15 +15,7 @@ export const profile = {
   /** 研究室のサイト（所属の研究室名にリンクする） */
   labUrl: 'https://ntutbridgelab.github.io/',
   github: 'https://github.com/HinaIshihama1013222',
-  githubUser: 'HinaIshihama1013222',
   x: 'https://x.com/every_Kurohina',
-  xUser: 'every_Kurohina',
-  /**
-   * メールアドレスはスパム対策で、ユーザー名を逆順にして持ち、ブラウザ上で組み立てる。
-   * 学内アドレス（2028年3月の修了まで有効。修了前に差し替える） a263102 → 201362a
-   */
-  mailUserReversed: '201362a',
-  mailDomain: 'a.tsukuba-tech.ac.jp',
 };
 
 export const education = [

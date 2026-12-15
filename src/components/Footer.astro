@@ -1,5 +1,4 @@
 ---
-import Email from './Email.astro';
 import { execSync } from 'node:child_process';
 import { profile } from '../data/profile';
 
@@ -52,16 +51,6 @@ const links = en
         }
       </ul>
     </nav>
-    <h2 class="visually-hidden">{en ? 'Contact' : '連絡先'}</h2>
-    <ul class="contacts">
-      <li><span class="key">mail</span><Email /></li>
-      <li>
-        <span class="key">github</span><a href={profile.github}>{profile.githubUser}</a>
-      </li>
-      <li>
-        <span class="key">x</span><a href={profile.x}>@{profile.xUser}</a>
-      </li>
-    </ul>
     {
       en ? (
         <>
@@ -113,25 +102,6 @@ const links = en
   .foot-nav a {
     display: inline-block;
     padding: 0.35rem 0;
-  }
-
-  .contacts {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 1rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 2rem;
-  }
-
-  .key {
-    font-family: var(--font-mono);
-    color: var(--muted);
-    margin-right: 0.6em;
-  }
-
-  .key::after {
-    content: ':';
   }
 
   .copy {

@@ -4,7 +4,7 @@
  * 日本語で発表した論文の英題は自分で訳したもの（公式の英題ではない）なので、そう明記する。
  */
 import Base from '../../layouts/Base.astro';
-import Email from '../../components/Email.astro';
+import SocialLinks from '../../components/SocialLinks.astro';
 import { profile } from '../../data/profile';
 
 type Pub = {
@@ -90,7 +90,10 @@ const ym = (d: string) => d.replace('-', '.');
         height="400"
         alt="Illustration of Kurohina: a person with a bob haircut and glasses, petting a cat"
       />
-      <h1>{profile.nameEn} <span class="handle">({profile.handleEn})</span></h1>
+      <div>
+        <h1>{profile.nameEn} <span class="handle">({profile.handleEn})</span></h1>
+        <SocialLinks lang="en" />
+      </div>
     </div>
     <p class="lead">
       Master's student at Tsukuba University of Technology (NTUT), Japan. I am interested in building things that solve
@@ -235,16 +238,6 @@ const ym = (d: string) => d.replace('-', '.');
       <li>In meetings, please try not to talk over each other, and give a short heads-up when the topic changes. I use a speech-recognition app as one aid among others, and a clear microphone and shared materials help a lot.</li>
       <li>Please get my attention before talking to me, for example by calling my name, waving, or tapping my shoulder.</li>
     </ul>
-
-    <h2 id="contact">Contact</h2>
-    <dl class="profile">
-      <dt>Email</dt>
-      <dd><Email /></dd>
-      <dt>GitHub</dt>
-      <dd><a href={profile.github}>{profile.githubUser}</a></dd>
-      <dt>X</dt>
-      <dd><a href={profile.x}>@{profile.xUser}</a> (mostly in Japanese)</dd>
-    </dl>
   </div>
 </Base>
 
