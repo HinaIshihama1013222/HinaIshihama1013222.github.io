@@ -3,7 +3,7 @@
  * 色を変えるときはコントラスト比を確認すること（CLAUDE.md）。
  *
  *   light: text #1b2026 / bg #fafaf7 = 15.7:1, muted #4a5360 = 7.5:1, accent #0b6b63 = 6.1:1
- *   dark : text #e6eaef / bg #0f1419 = 15.3:1, muted #a6b0bd = 8.4:1, accent #5fe0cd = 11.5:1
+ *   dark : text #e6eaef / bg #0f1419 = 15.3:1, muted #a6b0bd = 8.4:1, accent #7fcfc2 = 10.2:1
  */
 :root {
   color-scheme: light dark;
@@ -33,7 +33,7 @@
     --surface: #161c23;
     --text: #e6eaef;
     --muted: #a6b0bd;
-    --accent: #5fe0cd;
+    --accent: #7fcfc2;
     --accent-soft: #123532;
     --tag-dev: #123532;
     --tag-research: #1a2b4d;
@@ -51,7 +51,7 @@
   --surface: #161c23;
   --text: #e6eaef;
   --muted: #a6b0bd;
-  --accent: #5fe0cd;
+  --accent: #7fcfc2;
   --accent-soft: #123532;
   --tag-dev: #123532;
   --tag-research: #1a2b4d;

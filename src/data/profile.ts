@@ -69,9 +69,9 @@ export const skills: SkillGroup[] = [
 
 export const certifications = [
   { date: '2025.09', name: '同行援護従業者養成研修（一般課程）修了' },
+  { date: '2023.02', name: '普通自動車第一種運転免許（AT限定）' },
   { date: '2022.12', name: '基本情報技術者' },
   { date: '2021.05', name: 'ITパスポート' },
-  { date: '2023.02', name: '普通自動車第一種運転免許（AT限定）' },
 ];
 
 export const process = [

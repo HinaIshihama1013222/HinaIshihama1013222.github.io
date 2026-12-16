@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Toc from '../components/Toc.astro';
 import { byDateDesc, formatYm, isTodo } from '../utils';
 
 const all = (await getCollection('activities')).sort(byDateDesc);
@@ -41,6 +42,17 @@ const shownTech = (t: string[]) => t.filter((x) => !isTodo(x));
   <p class="lead">
     ハッカソンやチーム開発、個人開発、コンテスト、展示、発表などの活動です。グループで作ったものが多いため、コードは載せず、自分の担当と学んだことを中心に紹介しています。各項目を開くと詳しい内容と画像が見られます。
   </p>
+
+  <Toc
+    items={[
+      {
+        href: '#h-dev',
+        label: '開発・展示・発表',
+        children: [...byYear.keys()].map((y) => ({ href: `#y-${y}`, label: y })),
+      },
+      { href: '#h-intern', label: 'インターンシップ' },
+    ]}
+  />
 
   <section aria-labelledby="h-dev">
     <h2 id="h-dev" class="section-title">開発・展示・発表</h2>

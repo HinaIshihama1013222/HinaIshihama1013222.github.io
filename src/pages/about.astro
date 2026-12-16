@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Toc from '../components/Toc.astro';
 import { profile, education, skills, certifications, process } from '../data/profile';
 ---
 
@@ -18,6 +19,15 @@ import { profile, education, skills, certifications, process } from '../data/pro
     <p class="lead">
       {profile.name}（{profile.nameKana}）です。SNSでは「{profile.handle}」という名前を使っています。
     </p>
+
+    <Toc
+      items={[
+        { href: '#profile', label: 'プロフィール' },
+        { href: '#story', label: 'プログラミングを始めたきっかけ' },
+        { href: '#hearing', label: '聴覚障がいについて' },
+        { href: '#skills', label: 'スキル・資格' },
+      ]}
+    />
 
     <h2 id="profile">プロフィール</h2>
     <dl class="profile">

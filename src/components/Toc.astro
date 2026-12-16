@@ -1,0 +1,55 @@
+---
+/** ページの目次。children は横に並べる（年表の年など） */
+type Item = { href: string; label: string; children?: { href: string; label: string }[] };
+const { items } = Astro.props as { items: Item[] };
+---
+
+<nav aria-labelledby="toc-title" class="toc">
+  <h2 id="toc-title" class="toc-title">このページの内容</h2>
+  <ul>
+    {
+      items.map((i) => (
+        <li>
+          <a href={i.href}>{i.label}</a>
+          {i.children && (
+            <ul class="sub">
+              {i.children.map((c) => (
+                <li>
+                  <a href={c.href}>{c.label}</a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .toc {
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin: 2rem 0 1rem;
+  }
+
+  .toc-title {
+    font-size: 1rem;
+    margin: 0 0 0.5rem;
+    font-family: var(--font-mono);
+  }
+
+  .toc ul {
+    margin: 0;
+  }
+
+  .sub {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    font-family: var(--font-mono);
+  }
+</style>

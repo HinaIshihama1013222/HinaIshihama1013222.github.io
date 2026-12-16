@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import LedDiagram from '../components/LedDiagram.astro';
+import Toc from '../components/Toc.astro';
 import { byDateDesc, formatYm, isTodo } from '../utils';
 import { profile } from '../data/profile';
 
@@ -22,19 +23,12 @@ const pubTitle = new Map(publications.map((p) => [p.id, p.data]));
     >です。
   </p>
 
-  <nav aria-labelledby="toc-title" class="toc">
-    <h2 id="toc-title" class="toc-title">このページの内容</h2>
-    <ul>
-      {
-        entries.map((e) => (
-          <li>
-            <a href={`#${e.id}`}>{e.data.title}</a>
-          </li>
-        ))
-      }
-      <li><a href="#publications">発表・受賞・助成</a></li>
-    </ul>
-  </nav>
+  <Toc
+    items={[
+      ...entries.map((e) => ({ href: `#${e.id}`, label: e.data.title })),
+      { href: '#publications', label: '発表・受賞・助成' },
+    ]}
+  />
 
   {
     rendered.map(({ entry, Content }) => (
@@ -148,23 +142,6 @@ const pubTitle = new Map(publications.map((p) => [p.id, p.data]));
   .pub-links {
     margin: 0.25rem 0 0;
     padding-left: 1.25rem;
-  }
-
-  .toc {
-    padding: 1rem 1.25rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    margin: 2rem 0 1rem;
-  }
-
-  .toc-title {
-    font-size: 1rem;
-    margin: 0 0 0.5rem;
-    font-family: var(--font-mono);
-  }
-
-  .toc ul {
-    margin: 0;
   }
 
   .research {
